@@ -25,6 +25,17 @@
   ul { padding-left: 22px; }
   li { margin-bottom: 6px; }
   a { color: var(--accent); }
+  .tour { color: var(--muted); }
+  .videos { display: grid; grid-template-columns: 0.4615fr 0.75fr; gap: 20px; align-items: end; margin-top: 18px; }
+  .videos figure { margin: 0; }
+  .videos video { display: block; width: 100%; height: auto; background: #1a144d; box-shadow: 0 12px 30px rgba(20,10,60,0.25); }
+  .videos .phone { aspect-ratio: 886 / 1920; border-radius: 10% / 4.6%; }
+  .videos .tablet { aspect-ratio: 3 / 4; border-radius: 3.5% / 2.6%; }
+  .videos figcaption { text-align: center; color: var(--muted); font-size: 0.9em; margin-top: 10px; }
+  @media (max-width: 480px) {
+    .videos { grid-template-columns: 1fr; gap: 28px; }
+    .videos figure:first-child { width: 72%; margin: 0 auto; }
+  }
 </style>
 </head>
 <body>
@@ -81,6 +92,21 @@
 
   <h2>Contact</h2>
   <p>If you have any questions about this policy, email <a href="mailto:bob@borisarchby.com">bob@borisarchby.com</a>.</p>
+
+  <h2 id="tour">See the app</h2>
+  <p class="tour">A 25-second look at Every Date Counts on iPhone and iPad. The videos are hosted on this site, and playing them sends nothing to anyone else.</p>
+  <div class="videos">
+    <figure>
+      <video class="phone" src="videos/promo-iphone.mp4" poster="videos/promo-iphone.jpg" width="886" height="1920"
+             controls playsinline muted preload="none" aria-label="Every Date Counts on iPhone: tiles, details, backgrounds, dark mode and widgets"></video>
+      <figcaption>iPhone</figcaption>
+    </figure>
+    <figure>
+      <video class="tablet" src="videos/promo-ipad.mp4" poster="videos/promo-ipad.jpg" width="1200" height="1600"
+             controls playsinline muted preload="none" aria-label="Every Date Counts on iPad: tiles, details side by side, backgrounds, dark mode and widgets"></video>
+      <figcaption>iPad</figcaption>
+    </figure>
+  </div>
 </main>
 </body>
 </html>
