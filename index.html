@@ -62,6 +62,15 @@
   .gallery figure { margin: 0; }
   .gallery figcaption { text-align: center; color: var(--muted); font-size: 0.9em; margin-top: 14px; }
 
+  .videos { display: grid; grid-template-columns: 0.4615fr 0.75fr; gap: 40px; align-items: end; max-width: 880px; margin: 0 auto; }
+  .videos figure { margin: 0; }
+  .videos video { display: block; width: 100%; height: auto; background: var(--hero-top); }
+  .videos .phone { aspect-ratio: 886 / 1920; border-radius: 10% / 4.6%; }
+  .videos .tablet { aspect-ratio: 3 / 4; border-radius: 3.5% / 2.6%; }
+  .videos figcaption { text-align: center; color: var(--muted); font-size: 0.9em; margin-top: 14px; }
+  .center { text-align: center; }
+  .center .section-lede { margin-left: auto; margin-right: auto; }
+
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .split.reverse > :first-child { order: 2; }
   .tablet { border-radius: 4.5% / 3.4%; box-shadow: 0 24px 60px rgba(20,10,60,0.28); border: 1px solid var(--line); }
@@ -101,6 +110,8 @@
     .nav-links a:not(:last-child) { display: none; }
     .features { grid-template-columns: 1fr; }
     .gallery { gap: 16px; }
+    .videos { grid-template-columns: 1fr; gap: 40px; }
+    .videos figure:first-child { width: 72%; margin: 0 auto; }
     footer .wrap { flex-direction: column; }
     footer a { margin: 0 18px 0 0; }
   }
@@ -114,6 +125,7 @@
       <a class="brand" href="./"><img src="images/icon.png" alt="">Every Date Counts</a>
       <div class="nav-links">
         <a href="#features">Features</a>
+        <a href="#watch">Watch</a>
         <a href="#plus">Plus</a>
         <a href="support.html">Support</a>
       </div>
@@ -155,6 +167,28 @@
         <figure><img class="phone" src="images/iphone-backgrounds.jpg" alt="Choosing a tile colour and background" loading="lazy"><figcaption>Make it your own</figcaption></figure>
         <figure><img class="phone" src="images/iphone-dark-mode.jpg" alt="Every Date Counts in dark mode" loading="lazy"><figcaption>Beautiful in the dark</figcaption></figure>
         <figure><img class="phone" src="images/iphone-widgets.jpg" alt="Every Date Counts widgets on the Home Screen" loading="lazy"><figcaption>On your Home Screen</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="watch">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Watch</p>
+        <h2>See it in action.</h2>
+        <p class="section-lede">A quick look at Every Date Counts on iPhone and iPad.</p>
+      </div>
+      <div class="videos">
+        <figure>
+          <video class="phone" src="videos/promo-iphone.mp4" poster="videos/promo-iphone.jpg" width="886" height="1920"
+                 muted loop playsinline controls preload="none" aria-label="Every Date Counts on iPhone: tiles, details, backgrounds, dark mode and widgets"></video>
+          <figcaption>iPhone</figcaption>
+        </figure>
+        <figure>
+          <video class="tablet" src="videos/promo-ipad.mp4" poster="videos/promo-ipad.jpg" width="1200" height="1600"
+                 muted loop playsinline controls preload="none" aria-label="Every Date Counts on iPad: tiles, details side by side, backgrounds, dark mode and widgets"></video>
+          <figcaption>iPad</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -238,5 +272,17 @@
   </div>
 </footer>
 
+<script>
+  // Play the videos while they're on screen, unless the visitor prefers reduced motion.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
+      }
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.videos video').forEach(v => seen.observe(v));
+  }
+</script>
 </body>
 </html>
