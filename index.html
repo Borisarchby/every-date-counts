@@ -1,3 +1,241 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=privacy.html"><title>Every Date Counts</title></head>
-<body><p><a href="privacy.html">Every Date Counts Privacy Policy</a></p></body></html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Date Counts – Countdowns for every occasion</title>
+<meta name="description" content="Count down to the days you can't wait for and count up from the ones that shaped you. Beautiful tiles, widgets and reminders for iPhone and iPad.">
+<meta property="og:title" content="Every Date Counts">
+<meta property="og:description" content="Countdowns for every occasion, on iPhone and iPad.">
+<meta property="og:image" content="https://borisarchby.github.io/every-date-counts/images/iphone-tiles.jpg">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<style>
+  :root {
+    --ink: #1c1b22; --muted: #6b6b76; --bg: #ffffff; --soft: #f4f2fa; --line: #e4e2ec;
+    --accent: #5b3fd0; --hero-top: #1a144d; --hero-bottom: #5433b3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f1f0f5; --muted: #a3a2ad; --bg: #141319; --soft: #1f1d27; --line: #34323e; --accent: #a493ff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 18px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero { background: linear-gradient(180deg, var(--hero-top), var(--hero-bottom)); color: #fff; overflow: hidden; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; margin-left: 22px; font-size: 0.92em; }
+  .nav-links a:hover { color: #fff; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 40px 0 0; }
+  .hero-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); margin-bottom: 26px; }
+  .hero h1 { font-size: clamp(2.4em, 5vw, 3.6em); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; }
+  .hero p.lede { font-size: 1.2em; color: rgba(255,255,255,0.82); margin: 0 0 30px; max-width: 30em; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #1a144d; font-weight: 600;
+         padding: 14px 24px; border-radius: 999px; text-decoration: none; }
+  .cta small { font-weight: 500; color: #5b5a66; }
+  .hero-note { margin-top: 14px; font-size: 0.9em; color: rgba(255,255,255,0.68); }
+  .hero-phone { justify-self: center; width: min(340px, 80vw); margin-bottom: -70px; }
+  .phone { border-radius: 13% / 6%; box-shadow: 0 30px 70px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.18); }
+
+  /* Sections */
+  section { padding: 110px 0 40px; }
+  section.tight { padding-top: 60px; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; }
+  h2 { font-size: clamp(1.8em, 3.6vw, 2.6em); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .section-lede { color: var(--muted); font-size: 1.1em; max-width: 36em; margin: 0 0 40px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature { background: var(--soft); border-radius: 20px; padding: 26px; }
+  .feature .emoji { font-size: 1.7em; line-height: 1; margin-bottom: 14px; }
+  .feature h3 { margin: 0 0 6px; font-size: 1.08em; }
+  .feature p { margin: 0; color: var(--muted); font-size: 0.95em; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+  .gallery figure { margin: 0; }
+  .gallery figcaption { text-align: center; color: var(--muted); font-size: 0.9em; margin-top: 14px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .split.reverse > :first-child { order: 2; }
+  .tablet { border-radius: 4.5% / 3.4%; box-shadow: 0 24px 60px rgba(20,10,60,0.28); border: 1px solid var(--line); }
+  .checks { list-style: none; padding: 0; margin: 0; }
+  .checks li { padding-left: 30px; position: relative; margin-bottom: 10px; }
+  .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; }
+  .plan { border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+  .plan.plus { background: linear-gradient(160deg, var(--hero-top), var(--hero-bottom)); color: #fff; border: none; }
+  .plan h3 { margin: 0; font-size: 1.3em; }
+  .plan .price { font-size: 1.05em; margin: 4px 0 18px; color: var(--muted); }
+  .plan.plus .price { color: rgba(255,255,255,0.78); }
+  .plan.plus .checks li::before { color: #fff; }
+
+  .closing { text-align: center; padding: 110px 0 90px; }
+  .closing img { width: 84px; height: 84px; border-radius: 19px; margin: 0 auto 20px; box-shadow: 0 10px 26px rgba(20,10,60,0.3); }
+  .closing .cta { background: var(--accent); color: #fff; }
+  .closing .cta small { color: rgba(255,255,255,0.8); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 0.9em; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--muted); margin-left: 18px; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .split { grid-template-columns: 1fr; text-align: center; }
+    .hero-icon { margin-left: auto; margin-right: auto; }
+    .hero p.lede { margin-left: auto; margin-right: auto; }
+    .split.reverse > :first-child { order: 0; }
+    .checks { display: inline-block; text-align: left; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .plans { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .nav-links a:not(:last-child) { display: none; }
+    .features { grid-template-columns: 1fr; }
+    .gallery { gap: 16px; }
+    footer .wrap { flex-direction: column; }
+    footer a { margin: 0 18px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./"><img src="images/icon.png" alt="">Every Date Counts</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#plus">Plus</a>
+        <a href="support.html">Support</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <img class="hero-icon" src="images/icon.png" alt="Every Date Counts app icon">
+        <h1>Every date that matters, in one beautiful place.</h1>
+        <p class="lede">Count down to the days you can't wait for and count up from the ones that shaped you, with tiles, widgets and reminders for iPhone and iPad.</p>
+        <span class="cta">Coming soon <small>to the App Store</small></span>
+        <p class="hero-note">Free for up to 3 dates. No account needed.</p>
+      </div>
+      <img class="hero-phone phone" src="images/iphone-tiles.jpg" alt="Every Date Counts showing a grid of colourful date tiles">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2>Made for the moments you look forward to, and the ones you look back on.</h2>
+      <p class="section-lede">Holidays, birthdays, a baby on the way, the day you met. Every Date Counts shows exactly how long to go, or how long it's been.</p>
+      <div class="features">
+        <div class="feature"><div class="emoji">🎨</div><h3>Tiles you'll love</h3><p>Give every date a colour, an icon and a background, from gradients and patterns to festive scenes.</p></div>
+        <div class="feature"><div class="emoji">⏳</div><h3>Exactly how long</h3><p>See the time to go or since in years, months and days, plus total days and weeks.</p></div>
+        <div class="feature"><div class="emoji">🔁</div><h3>Every year, automatically</h3><p>Birthdays and anniversaries repeat by themselves and show which one is next, like the 9th or the 65th.</p></div>
+        <div class="feature"><div class="emoji">🔔</div><h3>Never miss a day</h3><p>Get a reminder on the day, the day before, a week before or a month before.</p></div>
+        <div class="feature"><div class="emoji">💌</div><h3>Share the countdown</h3><p>Send a date as text or a calendar invite, or straight to a friend who has the app.</p></div>
+        <div class="feature"><div class="emoji">🔒</div><h3>Private by design</h3><p>No account, no ads, no tracking. Lock the app with Face ID if you like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="gallery">
+        <figure><img class="phone" src="images/iphone-details.jpg" alt="Details of a wedding anniversary date" loading="lazy"><figcaption>Every detail</figcaption></figure>
+        <figure><img class="phone" src="images/iphone-backgrounds.jpg" alt="Choosing a tile colour and background" loading="lazy"><figcaption>Make it your own</figcaption></figure>
+        <figure><img class="phone" src="images/iphone-dark-mode.jpg" alt="Every Date Counts in dark mode" loading="lazy"><figcaption>Beautiful in the dark</figcaption></figure>
+        <figure><img class="phone" src="images/iphone-widgets.jpg" alt="Every Date Counts widgets on the Home Screen" loading="lazy"><figcaption>On your Home Screen</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">iPad</p>
+        <h2>Even better on the big screen.</h2>
+        <p class="section-lede">See all your dates and the details of one side by side, with an extra large widget that shows them all at once.</p>
+        <ul class="checks">
+          <li>Your dates and their details, side by side</li>
+          <li>Extra large Home Screen widget</li>
+          <li>Syncs with your iPhone through iCloud, with Plus</li>
+        </ul>
+      </div>
+      <img class="tablet" src="images/ipad-details.jpg" alt="Every Date Counts on iPad, with dates and details side by side" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split reverse">
+      <div>
+        <p class="eyebrow">Widgets</p>
+        <h2>Right on your Home Screen.</h2>
+        <p class="section-lede">Keep your next big day in view without opening the app. Pick which date a widget shows, and its colour and style.</p>
+        <ul class="checks">
+          <li>Small, medium, large and extra large</li>
+          <li>Lock Screen widgets</li>
+          <li>Your own photos on widgets, with Plus</li>
+        </ul>
+      </div>
+      <img class="tablet" src="images/ipad-widgets.jpg" alt="Every Date Counts widgets on an iPad Home Screen" loading="lazy">
+    </div>
+  </section>
+
+  <section id="plus">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Free to start. Plus when you want more.</h2>
+      <p class="section-lede">Reminders, widgets, backgrounds and groups are free for everyone.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price">£0</p>
+          <ul class="checks">
+            <li>Up to 3 dates</li>
+            <li>Reminders and widgets</li>
+            <li>Every colour, icon and background</li>
+            <li>Groups, sharing and export</li>
+          </ul>
+        </div>
+        <div class="plan plus">
+          <h3>Every Date Counts Plus</h3>
+          <p class="price">£4.99 a year</p>
+          <ul class="checks">
+            <li>Unlimited dates</li>
+            <li>iCloud sync between iPhone and iPad</li>
+            <li>Your own photos as backgrounds</li>
+            <li>Share as Picture</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="wrap">
+      <img src="images/icon.png" alt="">
+      <h2>Because every date counts.</h2>
+      <p class="section-lede" style="margin: 0 auto 28px;">For iPhone and iPad.</p>
+      <span class="cta">Coming soon <small>to the App Store</small></span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Every Date Counts</span>
+    <span><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
