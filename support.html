@@ -15,7 +15,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 56px 24px 80px; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 24px 80px; }
   h1 { font-size: 2.1em; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
   .intro { color: var(--muted); margin: 0 0 28px; }
   .contact { background: var(--card); border-radius: 16px; padding: 20px 22px; margin: 0 0 12px; }
@@ -43,9 +43,19 @@
     .videos figure:first-child { width: 72%; margin: 0 auto; }
   }
   footer { margin-top: 48px; color: var(--muted); font-size: 0.9em; }
+  .topbar { max-width: 680px; margin: 0 auto; padding: 20px 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .topbar .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+  .topbar .brand img { width: 32px; height: 32px; border-radius: 22%; }
+  .topbar .home { font-size: 0.95em; text-decoration: none; }
+  .pagefoot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9em; }
+  .pagefoot a { margin-right: 16px; }
 </style>
 </head>
 <body>
+<header class="topbar">
+  <a class="brand" href="./"><img src="images/icon.png" alt="">Every Date Counts</a>
+  <a class="home" href="./">← Home</a>
+</header>
 <main>
   <h1>Every Date Counts Support</h1>
   <p class="intro">Answers to common questions, and how to get in touch.</p>
@@ -165,7 +175,7 @@
     <p>Every Date Counts doesn't collect any of your data. Read the full <a href="privacy.html">Privacy Policy</a>.</p>
   </details>
 
-  <footer>Every Date Counts · <a href="privacy.html">Privacy Policy</a></footer>
+  <footer class="pagefoot"><a href="./">Home</a><a href="privacy.html">Privacy Policy</a></footer>
 </main>
 </body>
 </html>
